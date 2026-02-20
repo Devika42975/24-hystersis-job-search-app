@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Search Mini</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>Job Search Mini</h1>
+      <p>Find roles that match your skills and goals.</p>
+    </div>
+    <button id="resetBtn" class="ghost-btn" type="button">Reset</button>
+  </header>
+
+  <main class="app">
+    <section class="search-panel">
+      <div class="search-row">
+        <label class="field">
+          <span>Keyword</span>
+          <input id="keywordInput" type="text" placeholder="e.g. frontend, designer" />
+        </label>
+        <label class="field">
+          <span>Location</span>
+          <input id="locationInput" type="text" placeholder="e.g. remote, London" />
+        </label>
+        <button id="searchBtn" class="primary-btn" type="button">Search</button>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <p>Job Type</p>
+          <label><input type="checkbox" value="Full-time" class="type-filter" /> Full-time</label>
+          <label><input type="checkbox" value="Part-time" class="type-filter" /> Part-time</label>
+          <label><input type="checkbox" value="Contract" class="type-filter" /> Contract</label>
+          <label><input type="checkbox" value="Internship" class="type-filter" /> Internship</label>
+        </div>
+        <div class="filter-group">
+          <label>
+            <span>Experience</span>
+            <select id="levelSelect">
+              <option value="">Any</option>
+              <option value="Entry">Entry</option>
+              <option value="Mid">Mid</option>
+              <option value="Senior">Senior</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-group">
+          <label class="toggle">
+            <input id="remoteToggle" type="checkbox" />
+            <span>Remote only</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <aside class="sidebar">
+        <div class="card">
+          <h2>Featured</h2>
+          <ul id="featuredList"></ul>
+        </div>
+        <div class="card">
+          <h2>Saved</h2>
+          <ul id="savedList" class="empty"></ul>
+          <p id="savedEmpty">No saved jobs yet.</p>
+        </div>
+      </aside>
+
+      <section class="results">
+        <div class="results-header">
+          <h2>Results</h2>
+          <p id="resultsCount">0 jobs found</p>
+        </div>
+        <div id="resultsList" class="results-list"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <h3>No jobs matched.</h3>
+          <p>Try adjusting your search or filters.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
